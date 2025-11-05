@@ -1,0 +1,16 @@
+@echo off
+echo Starting AuraCam for mobile access...
+echo.
+echo Step 1: Starting Vite development server...
+start "Vite Server" cmd /k "npm run dev"
+echo.
+echo Waiting 5 seconds for server to start...
+timeout /t 5 /nobreak > nul
+echo.
+echo Step 2: Starting ngrok tunnel for HTTPS...
+echo This will provide HTTPS access for mobile cameras
+echo.
+ngrok http 5173
+echo.
+echo Press any key to exit...
+pause > nul
